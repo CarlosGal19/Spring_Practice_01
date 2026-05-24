@@ -8,6 +8,6 @@
 <body>
     <p th:if="${skills.size() < 5}">Not enough skills</p>
 <!--    <p th:text="${skills}">Default text</p>-->
-    <p th:each="skill : ${skills}" th:text="${skill}">Not found</p>
+    <p th:each="skill : ${skills}" th:text="${skill.getName()}">Not found</p>
 </body>
 </html>
