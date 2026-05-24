@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+</head>
+<body>
+    <p th:if="${skills.size() < 5}">Not enough skills</p>
+<!--    <p th:text="${skills}">Default text</p>-->
+    <p th:each="skill : ${skills}" th:text="${skill}">Not found</p>
+</body>
+</html>
