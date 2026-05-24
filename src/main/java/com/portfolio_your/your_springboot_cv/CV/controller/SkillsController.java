@@ -1,8 +1,11 @@
 package com.portfolio_your.your_springboot_cv.CV.controller;
 
+import com.portfolio_your.your_springboot_cv.CV.model.Skill;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.ArrayList;
@@ -12,10 +15,23 @@ import java.util.List;
 @RequestMapping("/skills")
 public class SkillsController {
 
+    private final List<Skill> skills = new ArrayList<Skill>();
+
     @GetMapping("/")
     public String getSkills(Model model) {
-        List<String> skills = new ArrayList<String>(List.of("Java", "NestJS", "Python", "SQL", ".NET"));
         model.addAttribute("skills", skills);
         return "skills";
+    }
+
+    @GetMapping("/add")
+    public String showForm(Model model) {
+        model.addAttribute("new_skill", new Skill());
+        return "add_skill";
+    }
+
+    @PostMapping("add")
+    public String addForm(@ModelAttribute Skill newSkill) {
+        skills.add(newSkill);
+        return "redirect:/skills/";
     }
 }
