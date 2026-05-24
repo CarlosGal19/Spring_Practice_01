@@ -3,10 +3,7 @@ package com.portfolio_your.your_springboot_cv.CV.controller;
 import com.portfolio_your.your_springboot_cv.CV.model.Skill;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,8 +15,11 @@ public class SkillsController {
     private final List<Skill> skills = new ArrayList<Skill>();
 
     @GetMapping("/")
-    public String getSkills(Model model) {
-        model.addAttribute("skills", skills);
+    public String getSkills(@RequestParam(defaultValue = "") String filter, Model model) {
+        List<Skill> filteredSkills = skills.stream()
+                .filter(s -> s.getName().toLowerCase().contains(filter.toLowerCase()))
+                .toList();
+        model.addAttribute("skills", filteredSkills);
         return "skills";
     }
 
