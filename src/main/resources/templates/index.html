@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,5 +7,9 @@
 </head>
 <body>
     <h1>Our CV</h1>
+    <p th:text="'Hello ' + ${name}">Default text</p>
+    <p th:text="${person.firstName}">Default text</p>
+    <p th:text="${person.lastName}">Default text</p>
+    <p th:text="${person.profession}">Default text</p>
 </body>
 </html>
