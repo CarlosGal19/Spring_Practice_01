@@ -23,6 +23,12 @@ public class SkillsController {
         return "skills";
     }
 
+//    YOU CAN INVOKE THIS IN THE TEMPLATE AS skills_2 AND THE METHOD WILL BE EXECUTED AUTOMATICALLY
+//    @ModelAttribute(name = "skills_2")
+//    public List<Skill> getSkillsList() {
+//        return skills;
+//    }
+
     @GetMapping("/add")
     public String showForm(Model model) {
         model.addAttribute("new_skill", new Skill());
